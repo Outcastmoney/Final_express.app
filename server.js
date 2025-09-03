@@ -10,7 +10,10 @@ const PORT = process.env.PORT || 3001;
 const NEWS_API_KEY = "05a9592a2a9845d7a740d37c1088952b";
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: ['https://final-react-app-mocha.vercel.app', 'http://localhost:5173'],
+  credentials: true
+}));
 app.use(express.json());
 
 // News API endpoint
